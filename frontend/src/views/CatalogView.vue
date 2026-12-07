@@ -27,12 +27,12 @@ const clearSearch = () => {
         <div class="flex items-center justify-between h-16">
           <div class="flex items-center gap-3">
             <div
-              class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 flex items-center justify-center"
+              class="w-9 h-9 rounded-xl bg-linear-to-br from-brand-600 to-brand-700 flex items-center justify-center"
             >
               <Icon icon="mdi:cart" class="w-5 h-5 text-white" />
             </div>
             <h1
-              class="font-display font-bold text-xl sm:text-2xl bg-gradient-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent"
+              class="font-display font-bold text-xl sm:text-2xl bg-linear-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent"
             >
               Online Shop
             </h1>
@@ -52,13 +52,13 @@ const clearSearch = () => {
       <!-- Hero Section -->
       <section class="mb-10 sm:mb-12 animate-fade-in">
         <div
-          class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800"
+          class="relative rounded-3xl overflow-hidden bg-linear-to-br from-brand-600 via-brand-700 to-brand-800"
         >
           <!-- Pattern overlay -->
           <div
             class="absolute inset-0 opacity-10"
             style="
-              background-image: url(&quot;data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.05%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-2v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);
+              background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.05%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-2v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
             "
           />
 
@@ -86,7 +86,7 @@ const clearSearch = () => {
               Solusi Kebutuhan
               <br class="hidden sm:block" />
               <span
-                class="bg-gradient-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent"
+                class="bg-linear-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent"
               >
                 Spare Part Industri
               </span>
@@ -190,7 +190,7 @@ const clearSearch = () => {
       <!-- Footer CTA -->
       <section class="mt-16 animate-fade-in">
         <div
-          class="bg-white rounded-3xl shadow-[var(--shadow-elevated)] border border-surface-100 overflow-hidden p-8 sm:p-12 text-center"
+          class="bg-white rounded-3xl shadow-(--shadow-elevated) border border-surface-100 overflow-hidden p-8 sm:p-12 text-center"
         >
           <!-- Icon -->
           <div
@@ -251,3 +251,4 @@ const clearSearch = () => {
     </footer>
   </div>
 </template>
+

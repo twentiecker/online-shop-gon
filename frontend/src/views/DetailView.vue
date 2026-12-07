@@ -126,7 +126,7 @@ const touchEnd = () => {
             <Icon icon="mdi:arrow-left" class="w-5 h-5 text-surface-600" />
           </button>
           <h1
-            class="font-display font-bold text-xl bg-gradient-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent"
+            class="font-display font-bold text-xl bg-linear-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent"
           >
             Detail Produk
           </h1>
@@ -142,34 +142,34 @@ const touchEnd = () => {
       <div v-if="loading" class="animate-pulse space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div
-            class="bg-white rounded-2xl shadow-[var(--shadow-elevated)] border border-surface-100 overflow-hidden p-6"
+            class="bg-white rounded-2xl shadow-(--shadow-elevated) border border-surface-100 overflow-hidden p-6"
           >
             <div
-              class="aspect-square rounded-xl animate-shimmer bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200"
+              class="aspect-square rounded-xl animate-shimmer bg-linear-to-r from-surface-200 via-surface-100 to-surface-200"
               style="background-size: 200% 100%"
             ></div>
           </div>
           <div
-            class="bg-white rounded-2xl shadow-[var(--shadow-elevated)] border border-surface-100 overflow-hidden p-6 space-y-4"
+            class="bg-white rounded-2xl shadow-(--shadow-elevated) border border-surface-100 overflow-hidden p-6 space-y-4"
           >
             <div
-              class="h-8 w-3/4 animate-shimmer bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
+              class="h-8 w-3/4 animate-shimmer bg-linear-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
               style="background-size: 200% 100%"
             ></div>
             <div
-              class="h-4 w-full animate-shimmer bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
+              class="h-4 w-full animate-shimmer bg-linear-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
               style="background-size: 200% 100%"
             ></div>
             <div
-              class="h-4 w-full animate-shimmer bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
+              class="h-4 w-full animate-shimmer bg-linear-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
               style="background-size: 200% 100%"
             ></div>
             <div
-              class="h-4 w-3/4 animate-shimmer bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
+              class="h-4 w-3/4 animate-shimmer bg-linear-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
               style="background-size: 200% 100%"
             ></div>
             <div
-              class="h-14 w-full animate-shimmer bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
+              class="h-14 w-full animate-shimmer bg-linear-to-r from-surface-200 via-surface-100 to-surface-200 rounded-xl"
               style="background-size: 200% 100%"
             ></div>
           </div>
@@ -203,7 +203,7 @@ const touchEnd = () => {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <!-- Image Gallery -->
           <section
-            class="bg-white rounded-3xl shadow-[var(--shadow-elevated)] border border-surface-100 overflow-hidden p-6 relative"
+            class="bg-white rounded-3xl shadow-(--shadow-elevated) border border-surface-100 overflow-hidden p-6 relative"
           >
             <!-- Main Image -->
             <div
@@ -226,7 +226,7 @@ const touchEnd = () => {
               />
               <!-- Overlay Gradient -->
               <div
-                class="absolute inset-0 bg-gradient-to-t from-surface-900/30 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                class="absolute inset-0 bg-linear-to-t from-surface-900/30 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none"
               />
 
               <!-- Counter Badge -->
@@ -268,7 +268,7 @@ const touchEnd = () => {
                 v-for="(img, idx) in productImages"
                 :key="idx"
                 @click="selectImage(idx)"
-                class="flex-shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border-2 transition-all duration-300 relative p-1.5 cursor-pointer"
+                class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border-2 transition-all duration-300 relative p-1.5 cursor-pointer"
                 :class="[
                   selectedImageIndex === idx
                     ? 'border-brand-500 ring-2 ring-brand-500/20 ring-offset-2 ring-offset-white scale-105'
@@ -298,7 +298,7 @@ const touchEnd = () => {
             <Teleport to="body">
               <div
                 v-if="isZoomed"
-                class="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4 animate-fade-in"
+                class="fixed inset-0 z-60 bg-black/95 flex items-center justify-center p-4 animate-fade-in"
                 @click.self="isZoomed = false"
               >
                 <div class="relative max-w-full max-h-full">
@@ -341,7 +341,7 @@ const touchEnd = () => {
 
           <!-- Product Info -->
           <section
-            class="bg-white rounded-3xl shadow-[var(--shadow-elevated)] border border-surface-100 overflow-hidden p-6 sm:p-8"
+            class="bg-white rounded-3xl shadow-(--shadow-elevated) border border-surface-100 overflow-hidden p-6 sm:p-8"
           >
             <h2
               class="font-display font-bold text-3xl sm:text-4xl text-surface-900 mb-4 leading-tight"
@@ -447,3 +447,4 @@ const touchEnd = () => {
   scrollbar-width: none;
 }
 </style>
+
