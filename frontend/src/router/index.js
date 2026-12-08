@@ -18,7 +18,11 @@ const routes = [
 
 const router = createRouter({
   history: createWebHistory('/store/'),
-  routes
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    // Always scroll to top on route change
+    return { top: 0, behavior: 'smooth' }
+  },
 })
 
 export default router
