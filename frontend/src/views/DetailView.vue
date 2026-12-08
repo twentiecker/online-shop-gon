@@ -1,8 +1,8 @@
 <script setup>
-import { products } from "../data/products";
 import { ref, computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Icon } from "@iconify/vue";
+import { fetchProduct, getImageUrl } from "../api";
 
 const route = useRoute();
 const router = useRouter();
@@ -14,15 +14,15 @@ const selectedImageIndex = ref(0);
 const isZoomed = ref(false);
 const zoomPosition = ref({ x: 0, y: 0 });
 
-onMounted(() => {
+onMounted(async () => {
   const id = Number(route.params.id);
-  const found = products.find((p) => p.id === id);
-  if (found) {
-    product.value = found;
-  } else {
+  try {
+    product.value = await fetchProduct(id);
+  } catch {
     notFound.value = true;
+  } finally {
+    loading.value = false;
   }
-  loading.value = false;
 });
 
 const emailLink = computed(() => {
@@ -44,9 +44,9 @@ const whatsappLink = computed(() => {
 
 const productImages = computed(() => {
   if (!product.value) return [];
-  const images = [...(product.value.images || [])];
+  const images = [...(product.value.images || [])].map(getImageUrl);
   if (product.value.technicalImage) {
-    images.push(product.value.technicalImage);
+    images.push(getImageUrl(product.value.technicalImage));
   }
   return images;
 });
@@ -362,7 +362,7 @@ const touchEnd = () => {
               </div>
               <div class="rounded-lg overflow-hidden bg-white shadow-sm">
                 <img
-                  :src="product.technicalImage"
+                  :src="getImageUrl(product.technicalImage)"
                   :alt="`Petunjuk teknis ${product.title}`"
                   class="w-full h-auto object-cover cursor-zoom-in hover:opacity-90 transition-opacity duration-200"
                   @click="selectImage(productImages.length - 1)"
@@ -447,4 +447,3 @@ const touchEnd = () => {
   scrollbar-width: none;
 }
 </style>
-

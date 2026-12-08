@@ -1,13 +1,29 @@
 <script setup>
-import { products } from "../data/products";
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
 import ProductCard from "../components/ProductCard.vue";
 import { Icon } from "@iconify/vue";
+import { fetchProducts, fetchSettings, getLogoUrl } from "../api";
 
 const searchQuery = ref("");
+const products = ref([]);
+const loading = ref(true);
+const error = ref(null);
+const logoUrl = ref(getLogoUrl());
+
+onMounted(async () => {
+  try {
+    products.value = await fetchProducts();
+    const settings = await fetchSettings();
+    logoUrl.value = getImageUrl(settings.logoUrl);
+  } catch (e) {
+    error.value = e.message;
+  } finally {
+    loading.value = false;
+  }
+});
 
 const filteredProducts = computed(() => {
-  return products.filter((product) =>
+  return products.value.filter((product) =>
     product.title.toLowerCase().includes(searchQuery.value.toLowerCase()),
   );
 });
@@ -26,15 +42,16 @@ const clearSearch = () => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
           <div class="flex items-center gap-3">
-            <div
-              class="w-9 h-9 rounded-xl bg-linear-to-br from-brand-600 to-brand-700 flex items-center justify-center"
-            >
-              <Icon icon="mdi:cart" class="w-5 h-5 text-white" />
-            </div>
+            <img
+              v-if="logoUrl"
+              :src="logoUrl"
+              alt="Company Logo"
+              class="h-8 w-auto rounded-md object-contain"
+            />
             <h1
               class="font-display font-bold text-xl sm:text-2xl bg-linear-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent"
             >
-              Online Shop
+              Garda Optima Nusantara
             </h1>
           </div>
           <div class="hidden sm:flex items-center gap-4">
@@ -55,12 +72,7 @@ const clearSearch = () => {
           class="relative rounded-3xl overflow-hidden bg-linear-to-br from-brand-600 via-brand-700 to-brand-800"
         >
           <!-- Pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-10"
-            style="
-              background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.05%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-2v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
-            "
-          />
+          <div class="absolute inset-0 opacity-10 hero-pattern" />
 
           <!-- Decorative blobs -->
           <div
@@ -83,12 +95,12 @@ const clearSearch = () => {
             <h2
               class="font-display font-bold text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4"
             >
-              Solusi Kebutuhan
+              Your Trusted Industrial &
               <br class="hidden sm:block" />
               <span
                 class="bg-linear-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent"
               >
-                Spare Part Industri
+                Procurement Partner
               </span>
             </h2>
 
@@ -96,9 +108,9 @@ const clearSearch = () => {
             <p
               class="text-brand-100 text-base sm:text-lg mb-6 leading-relaxed max-w-xl"
             >
-              Menyediakan berbagai komponen, spare part, dan kebutuhan industri
-              untuk mendukung operasional, maintenance, serta sistem otomasi
-              mesin Anda.
+              Solusi terpercaya untuk kebutuhan pengadaan barang bagi
+              perusahaan, industri, kontraktor, rumah sakit, instansi
+              pemerintah, dan berbagai sektor usaha.
             </p>
 
             <!-- Highlights -->
@@ -107,14 +119,21 @@ const clearSearch = () => {
                 class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur rounded-xl text-white text-sm font-medium"
               >
                 <Icon icon="mdi:shield-check" class="w-4 h-4" />
-                Quality Products
+                Reliable
               </span>
 
               <span
                 class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur rounded-xl text-white text-sm font-medium"
               >
-                <Icon icon="mdi:factory" class="w-4 h-4" />
-                Industrial Supply
+                <Icon icon="mdi:currency-usd" class="w-4 h-4" />
+                Competitive
+              </span>
+
+              <span
+                class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur rounded-xl text-white text-sm font-medium"
+              >
+                <Icon icon="mdi:briefcase" class="w-4 h-4" />
+                Professional
               </span>
             </div>
           </div>
@@ -221,7 +240,7 @@ const clearSearch = () => {
             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-medium rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed text-sm bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-700 focus-visible:ring-accent-500 shadow-sm shadow-accent-500/20 hover:shadow-md hover:shadow-accent-500/30"
           >
             <Icon icon="mdi:whatsapp" class="w-5 h-5" />
-            Chat WhatsApp
+            Hubungi via WhatsApp
           </a>
         </div>
       </section>
@@ -234,10 +253,7 @@ const clearSearch = () => {
           class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-surface-500"
         >
           <p class="font-medium text-surface-900">Online Shop</p>
-          <p>
-            &copy; 2026 Garda Optima Nusantara • Trading, Industrial, and
-            General Supply.
-          </p>
+          <p>&copy; 2026 Garda Optima Nusantara</p>
           <div class="flex items-center gap-4">
             <a href="#" class="hover:text-brand-600 transition-colors"
               >Kebijakan Privasi</a
@@ -251,4 +267,3 @@ const clearSearch = () => {
     </footer>
   </div>
 </template>
-
