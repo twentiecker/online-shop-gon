@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import { onBeforeRouteLeave } from "vue-router";
 import ProductCard from "../components/ProductCard.vue";
 import { Icon } from "@iconify/vue";
-import { fetchProducts, fetchSettings, getLogoUrl } from "../api";
+import { fetchProducts, fetchSettings, getLogoUrl, getImageUrl } from "../api";
 
 const searchQuery = ref("");
 const products = ref([]);
