@@ -20,8 +20,26 @@ const router = createRouter({
   history: createWebHistory('/store/'),
   routes,
   scrollBehavior(to, from, savedPosition) {
-    // Always scroll to top on route change
-    return { top: 0, behavior: 'smooth' }
+    // Detail view: scroll to top instantly, no animation
+    if (to.name === 'detail') {
+      return { top: 0, behavior: 'instant' }
+    }
+
+    // Catalog view from detail: restore saved scroll position instantly
+    // from sessionStorage, no scroll animation
+    if (to.name === 'catalog' && from.name === 'detail') {
+      const saved = sessionStorage.getItem('catalog-scroll-y')
+      if (saved) {
+        const y = parseInt(saved, 10)
+        if (y > 0) {
+          sessionStorage.removeItem('catalog-scroll-y')
+          return { top: y, behavior: 'instant' }
+        }
+      }
+    }
+
+    // Default: scroll to top instantly
+    return { top: 0, behavior: 'instant' }
   },
 })
 

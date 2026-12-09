@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
+import { onBeforeRouteLeave } from "vue-router";
 import ProductCard from "../components/ProductCard.vue";
 import { Icon } from "@iconify/vue";
 import { fetchProducts, fetchSettings, getLogoUrl } from "../api";
@@ -9,6 +10,13 @@ const products = ref([]);
 const loading = ref(true);
 const error = ref(null);
 const logoUrl = ref(getLogoUrl());
+
+const CATALOG_SCROLL_KEY = "catalog-scroll-y";
+
+onBeforeRouteLeave((to, from, next) => {
+  sessionStorage.setItem(CATALOG_SCROLL_KEY, String(window.scrollY));
+  next();
+});
 
 onMounted(async () => {
   try {
@@ -67,7 +75,7 @@ const clearSearch = () => {
       class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-18"
     >
       <!-- Hero Section -->
-      <section class="mb-10 sm:mb-12 animate-fade-in">
+      <section class="mb-10 sm:mb-12 animate-slide-up">
         <div
           class="relative rounded-3xl overflow-hidden bg-linear-to-br from-brand-600 via-brand-700 to-brand-800"
         >
@@ -172,7 +180,7 @@ const clearSearch = () => {
       <!-- Products Grid -->
       <div
         v-if="filteredProducts.length === 0"
-        class="text-center py-16 animate-fade-in"
+        class="text-center py-16 animate-slide-up"
       >
         <div
           class="w-24 h-24 mx-auto mb-6 bg-brand-50 rounded-2xl flex items-center justify-center"
@@ -196,7 +204,7 @@ const clearSearch = () => {
 
       <div
         v-else
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-slide-up"
         role="list"
       >
         <ProductCard
@@ -207,7 +215,7 @@ const clearSearch = () => {
       </div>
 
       <!-- Footer CTA -->
-      <section class="mt-16 animate-fade-in">
+      <section class="mt-16 animate-slide-up">
         <div
           class="bg-white rounded-3xl shadow-(--shadow-elevated) border border-surface-100 overflow-hidden p-8 sm:p-12 text-center"
         >
