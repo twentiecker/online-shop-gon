@@ -38,7 +38,7 @@ Trading • Industrial Supply • General Supply
 Solusi Kebutuhan Industri Anda.
 
 #Omron #ZCD55 #LimitSwitch #EnclosedSwitch #IndustrialAutomation #IndustrialSupply #GardaOptimaNusantara`,
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6285782027773",
   },
   {
     id: 2,
@@ -79,7 +79,7 @@ Trading • Industrial Supply • General Supply
 GON — Solusi Kebutuhan Industri Anda.
 
 #Connector #NCS308R #ElectricalConnector #IndustrialSupply #Manufacturing #GardaOptimaNusantara`,
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6285782027773",
   },
   {
     id: 3,
@@ -112,7 +112,7 @@ Solusi Kebutuhan Industri Anda
 📧 gardaoptima@gmail.com
 
 #UltraFlex #GrindingWheel #MetalSteel #IndustrialSupply #GeneralTrading #GardaOptimaNusantara`,
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6285782027773",
   },
   {
     id: 4,
@@ -137,7 +137,7 @@ Solusi Kebutuhan Industri Anda
 📩 Untuk pemesanan & informasi:
 GARDA OPTIMA NUSANTARA – TRADING
 📧 gardaoptima@gmail.com`,
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6285782027773",
   },
   {
     id: 5,
@@ -160,6 +160,6 @@ Cocok untuk: Resin | Karet | Silikon | Plastik | Gypsum | Fiberglass | Industri
 Untuk informasi dan pemesanan:
 📩 gardaoptima@gmail.com
 GARDA OPTIMA NUSANTARA TRADING`,
-    whatsappNumber: "6281234567890",
+    whatsappNumber: "6285782027773",
   },
 ];

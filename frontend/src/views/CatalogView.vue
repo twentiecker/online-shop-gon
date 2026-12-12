@@ -242,7 +242,7 @@ const clearSearch = () => {
 
           <!-- CTA Button -->
           <a
-            href="https://wa.me/6281234567890"
+            href="https://wa.me/6285782027773"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-medium rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed text-sm bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-700 focus-visible:ring-accent-500 shadow-sm shadow-accent-500/20 hover:shadow-md hover:shadow-accent-500/30"
