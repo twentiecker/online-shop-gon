@@ -1,0 +1,32 @@
+---
+# cPanel Git Deployment tasks
+# Dijalankan cPanel setiap deployment repo ini (tombol "Deploy HEAD Commit",
+# atau otomatis via webhook dari GitHub).
+#
+# Urutan disengaja: cek sintaks + install + build dulu, publish & restart
+# terakhir, supaya kegagalan build/install tidak langsung menimpa versi
+# yang sedang online.
+#
+# CATATAN: path NODEVENV mengandung versi Node ("22"). Jika versi Node app
+# diganti di Setup Node.js App, sesuaikan path ini dengan yang baru.
+deployment:
+  tasks:
+    - set -e
+    - export REPOPATH=/home/ambu6438/repositories/online-shop-gon
+    - export DEPLOYPATH=/home/ambu6438/public_html/store/
+    - export NODEVENV=/home/ambu6438/nodevenv/repositories/online-shop-gon/backend/22/bin/activate
+
+    # Backend: verifikasi sintaks server.js, lalu install dependency production.
+    # App root Node lo adalah folder backend ini juga.
+    - source $NODEVENV && cd $REPOPATH/backend && node --check src/server.js && npm ci --omit=dev
+
+    # Frontend: install semua dependency (Vite ada di devDependencies), lalu build.
+    - source $NODEVENV && cd $REPOPATH/frontend && npm ci && npm run build
+
+    # Publish hasil build ke public_html/store (sesuai base '/store/' di vite.config.js).
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R $REPOPATH/frontend/dist/. $DEPLOYPATH
+
+    # Restart Node.js App lewat mekanisme Passenger (pengganti klik "Restart" di cPanel).
+    - /bin/mkdir -p $REPOPATH/backend/tmp
+    - source $NODEVENV && cd $REPOPATH/backend && node --check src/server.js && /bin/touch $REPOPATH/backend/tmp/restart.txt
