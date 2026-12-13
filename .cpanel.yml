@@ -21,7 +21,7 @@ deployment:
     - source $NODEVENV && cd $REPOPATH/backend && node --check src/server.js && npm ci --omit=dev
 
     # Frontend: install semua dependency (Vite ada di devDependencies), lalu build.
-    - cd "$REPOPATH/frontend" && PATH="${NODEVENV%/*}:$PATH" npm --prefix "$REPOPATH/frontend" ci --include=dev && PATH="${NODEVENV%/*}:$PATH" npm --prefix "$REPOPATH/frontend" run build
+    - cd "$REPOPATH/frontend" && PATH="${NODEVENV%/*}:$PATH" npm --prefix "$REPOPATH/frontend" ci --include=dev && PATH="${NODEVENV%/*}:$PATH" NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--disable-wasm-trap-handler" npm --prefix "$REPOPATH/frontend" run build
 
     # Publish hasil build ke public_html/store (sesuai base '/store/' di vite.config.js).
     - /bin/mkdir -p $DEPLOYPATH
